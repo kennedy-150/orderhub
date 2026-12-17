@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+api/.pgdata
+api/uploads/*
+!api/uploads/.gitkeep
+api/test/.uploads
+web
+docs
+.github
+*.pdf

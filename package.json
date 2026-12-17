@@ -1,0 +1,42 @@
+{
+  "name": "orderhub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OrderHub — full-stack ordering platform (React + Express + Prisma + Paystack)",
+  "workspaces": [
+    "packages/shared",
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @orderhub/api\" \"npm run dev -w @orderhub/web\"",
+    "db:embedded": "npm run db:embedded -w @orderhub/api",
+    "db:setup": "npm run db:migrate -w @orderhub/api && npm run db:seed -w @orderhub/api",
+    "build": "npm run build -w @orderhub/api && npm run build -w @orderhub/web",
+    "test": "npm test -w @orderhub/shared && npm test -w @orderhub/api && npm test -w @orderhub/web",
+    "typecheck": "npm run typecheck -w @orderhub/shared && npm run typecheck -w @orderhub/api && npm run typecheck -w @orderhub/web",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.4.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.44.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.27.7": true,
+    "esbuild@0.28.2": true,
+    "@embedded-postgres/windows-x64@17.5.0-beta.15": true
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+api/uploads/*
+!api/uploads/.gitkeep
+api/.pgdata/
+.vscode/*
+!.vscode/extensions.json
